@@ -1,0 +1,18 @@
+# Lazarus generated build artifacts (use Releases for distributable binaries)
+*.exe
+*.dll
+*.pdb
+*.user
+*.zip
+*.img
+*.raw
+*.dd
+*.lazmap
+Demos/
+TEST-RESULTS.txt
+bin/
+obj/
+.vs/
+*.log
+*.partial
+*-test.png

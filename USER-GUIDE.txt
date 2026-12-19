@@ -1,0 +1,266 @@
+﻿L A Z A R U S  |  ADVANCED DATA RECOVERY  |  VERSION 0.5
+=========================================================
+Not everything lost is gone.
+
+Portable Windows 10/11 x64 application; .NET Framework 4.8/4.8.1
+(inbox on current Windows). No installer, account, subscription, recovery
+fees, internet connection or advertisements. Unsigned development build:
+approve the UAC prompt for raw storage access. Source handles remain read-only; only the explicitly confirmed destination of direct clone receives raw writes.
+
+This is the successor to Lazarus 0.4. It keeps recovery, browsing, diagnostics and resumable image creation, and adds direct physical disk-to-disk cloning.
+This is not a commercially
+released or trademark-cleared product.
+
+MODULES
+-------
+Lazarus Explorer     Browse directories, breadcrumbs, search and filter.
+Lazarus Resurrection Recover eligible files and entire folder subtrees.
+                     Recovery actions are within Explorer.
+Lazarus DeepScan     Full-source surface read, map and byte offset report.
+Lazarus Pulse        File readability checks, available filesystem flags,
+                     limited content checks and drive failure prediction.
+Lazarus Clone        Disk-to-disk whole-device cloning OR resumable raw
+                     image files. The source is always read-only.
+
+START HERE
+----------
+1. Keep Lazarus and recovered data on healthy storage. Extract, then run
+   Lazarus.exe as administrator. Test on a healthy drive first.
+2. Select Disk or drive and choose the intended source by model, disk
+   number, size and letter. Refresh after reconnecting. If discovery is
+   incomplete, manually enter a disk number or assigned letter (E:).
+   Cancel Windows prompts to initialize or format it.
+3. Open source, confirm the selection, then choose a recognized partition
+   and Scan folders. Use Disk image/Browse for an existing raw image.
+   A physical device may be opened even without a recognized filesystem.
+4. In Explorer, use the folder tree or double-click folders. Back and Up,
+   clickable breadcrumb ancestors, global or subtree search, Issues only.
+   Ctrl/Shift select files or folders; Recover selected or Recover folder.
+   If filtered, Recover shown copies eligible matching files; selecting a
+   folder includes all its supported descendants.
+5. Recover to an existing folder on a verified different healthy physical
+   disk. A new Lazarus_... folder contains Files, Partial and
+   Recovery-log.txt. Inspect recovered files; copying is not proof of
+   integrity. Empty folders are shown but aren't recreated separately.
+
+LAZARUS CLONE - DISK TO DISK (NEW)
+---------------------------------
+This is an intentionally destructive operation on the DESTINATION only.
+It copies the entire physical source disk, not just visible files: all
+addressable sectors, partition tables, boot records, EFI/recovery
+partitions, files, empty space, and other bytes. The source is opened
+read-only. The destination is opened for raw writes ONLY after independent
+safety checks and a typed overwrite confirmation.
+
+HOW TO CLONE TWO DRIVES
+1. Use a healthy TEST source and a blank/spare destination first. Back up
+   anything on the destination that should be kept. Plug both disks into
+   a Windows PC that boots from a THIRD disk. The destination must be at
+   least the source's exact byte capacity, with the same logical sector
+   size (512 or 4096 bytes). Two drives advertised as the same capacity
+   may differ slightly in actual sector count. No shrinking.
+2. Open Windows Disk Management (Win+X, Disk Management). Verify model,
+   size and disk number carefully. Right-click the LEFT disk-number
+   label for each of the two NON-SYSTEM physical disks and choose Offline.
+   Do NOT take the PC's running Windows disk offline. Do NOT initialize
+   or format either disk. Close other applications that use those drives.
+   If Windows or the enclosure cannot offline a drive, the direct cloning
+   mode blocks it; the image-file mode is still available for recovery.
+3. Run Lazarus.exe and approve UAC. Choose the source PHYSICAL disk (not a
+   drive letter) in the top selector and Open source. You don't need to
+   scan folders. If you took it offline after opening, re-open it.
+4. Open Lazarus Clone > Disk to disk. Select the intended destination
+   physical disk. Click Inspect both disks. Source and target model,
+   serial, exact byte capacity, logical sector size, and offline state
+   are displayed. NO destination bytes are written during inspection.
+5. Keep Verify written blocks checked. Click Clone disk. Read the full
+   warning dialog and type exactly ERASE DISK <destination number>, e.g.
+   ERASE DISK 3 (only if Disk 3 is really your intended spare target).
+   The target's existing data and partitions will be overwritten or
+   made inaccessible. Source/target identities, offline state, geometry,
+   boot/system flags and layout are checked again before any write.
+6. Wait for completion; this can take hours. The copy map and status
+   report progress. The source is read in 4 MiB blocks, first block last,
+   destination is read back after every write if verification is enabled,
+   and destination writes are flushed at completion. A read or write
+   failure, mismatch, offline state change or cancellation stops the
+   operation. No source read error is silently replaced with zeros. A
+   failed or canceled disk-to-disk clone is INCOMPLETE; do not use or boot
+   the target. It cannot be resumed in this version; restart from the
+   beginning if safe. Use the image-file mode for unstable media.
+7. When finished, both disks remain offline. Shut down and disconnect
+   the original before connecting/bringing the clone online or testing
+   boot. Exact clones preserve disk signatures and partition GUIDs,
+   which can collide if both are online. Avoid changing identifiers
+   arbitrarily: they may be referenced by Windows boot configuration.
+   Do not treat the original as expendable.
+
+WINDOWS BOOTABLE BACKUP
+- Clone the entire disk that contains the Windows installation AND its
+  necessary boot partitions. For a currently running Windows system,
+  shut down and attach its drive to a different Windows PC as secondary
+  storage (or boot another independent Windows installation). Lazarus
+  does not create a live VSS snapshot or clone the running OS. Both
+  disks must be offline in Windows, so system files cannot keep changing.
+- If the original was independently bootable, the cloned disk contains
+  its boot structures and can potentially boot when installed in the
+  same compatible machine. Boot is not guaranteed: UEFI/Legacy firmware
+  settings, separate boot disks, BCD/firmware entries, BitLocker recovery
+  keys, drivers, and original corruption can affect the result. The app
+  does not modify BCD or perform a boot test. First boot with the original
+  disk disconnected. Keep the original and test the backup before relying
+  on it.
+- Identical-capacity disks are copied byte for byte. Larger destinations
+  support conventional MBR and CRC-validated GPT sources. For GPT, Lazarus
+  relocates the secondary GPT array/header to the new disk end, updates
+  the primary header CRC and protective MBR, and retains partition data
+  and identifiers. Extra space is unallocated; no partition enlargement
+  or scaling is done. MBR clones retain source partition sizes and clear
+  a potentially stale destination-end GPT header. Nonstandard, hybrid,
+  corrupt GPT or unknown layouts require an exactly equal-size target.
+  Extra trailing target space is NOT securely erased.
+- Windows storage safety queries must return verifiable physical disk
+  identities and flags. Missing/duplicate serials, boot/system/clustered
+  disks, write-protected targets, incompatible geometries and online
+  disks are blocked, not worked around. Windows or a USB adapter may
+  still deny offline raw writes; the program reports that error rather
+  than bypassing Windows protections. Image mode has no physical writes.
+LAZARUS CLONE - IMAGE FILE (EXISTING MODE)
+----------------------------------------
+Use this tool to make a raw disk image and work from that image instead of
+repeatedly reading the original. Do not repeatedly run long scans if the
+device is physically failing. For irreplaceable data, clicking, serious
+stalls, or repeated disconnections, professional recovery or a mature
+failing-media imager may be safer. Cancellation waits for the current OS
+read operation; Windows and firmware can internally retry.
+
+1. Open the PHYSICAL disk, not a drive-letter volume. Clone supports entire
+   physical devices and complete raw source image files. A raw volume
+   cannot be used as a Clone source in this version.
+2. Open Lazarus Clone > Image file and select Create disk image. Choose an existing
+   destination directory with free space at least equal to the full
+   source plus a safety reserve and map. Use NTFS/exFAT for large images.
+   For physical source devices, the destination's disk extents must
+   prove that it is on a different healthy physical disk. Clone does not
+   write to raw devices or overwrite existing image files.
+3. Read the confirmation and verify source/destination. A new uniquely named
+   Lazarus_Clone_... folder contains Lazarus-partial.img and Lazarus.lazmap.
+   The source is read sequentially in 1 MiB blocks, including unused space.
+   Teal indicates copied ranges, red unreadable ranges, gray not processed.
+   A failed block becomes a zero placeholder and is recorded in the map.
+   A failed range is NOT a precise individual bad-sector diagnosis; other
+   readable sectors may be within that range. There are no app retries.
+   Clone stops early after 8 failed reads or 3 slow (at least 3 seconds)
+   successful physical reads in a session, or if canceled. A write failure
+   can also stop imaging and leave a partial file.
+4. To safely pause, click Cancel and wait for current I/O and checkpoint
+   completion. Keep both the partial image and original .lazmap together.
+   To resume, reopen the SAME source and select Resume saved image, then
+   choose the original map. The saved source identity and geometry must
+   match, and the last committed image block's SHA-256 has to match the
+   journal. Hardware resume needs a usable device-reported serial/model;
+   it is refused if identity is missing or differs. Some USB bridges
+   report missing or nonunique identifiers, so always verify the device
+   yourself. Image-source identity includes the path and file timestamps.
+   This is not a cryptographic identity proof of the physical disk.
+   The application flushes image data before the journal; checkpoints occur
+   at most every 16 read blocks (also at failures, completion and normal
+   pause). Resume truncates any uncommitted image/map tail and continues.
+   It does not automatically retry previously mapped gaps.
+5. Finished output is called Lazarus.img if all blocks were read, or
+   Lazarus-with-gaps.img if there were read failures. Both require the
+   associated Lazarus.lazmap when opened in Lazarus. Keep the exact
+   filenames and folder together. The map includes the original logical
+   sector geometry and unreadable ranges. Clone-summary_...txt records
+   completion status and error ranges.
+6. Click Open finished image or choose Disk image/Browse and open the
+   finished file. Lazarus refuses incomplete images and throws read errors
+   for every read that overlaps a recorded gap. It will not report mapped
+   zero-filled bytes as valid data. Other programs may read those zeros
+   as normal, so do not discard or separate the map. Even a gap-free image
+   can contain logical corruption; a full successful read is not proof
+   of original file integrity.
+
+Clone is a simple single-pass image creator. It is not a replacement for
+specialized recovery imaging software (no adaptive sector subdivision,
+gap retries, reverse imaging, device reset handling or multiple passes).
+The output is a raw logical disk image, not an exact hardware backup.
+Do not clone a mounted actively changing volume expecting a consistent
+filesystem snapshot. No source write is intentional, but Windows or
+another program can still modify mounted devices. Never repair the
+original until your important data is safely recovered.
+
+DEEPSCAN AND PULSE
+-----------------
+DeepScan reads every addressable block of the OPENED source in 4 MiB
+blocks, including unused bytes. Physical disk = entire disk; raw drive
+letter = that volume only; image = the image's bytes. Teal read,
+amber slow, red failed range, gray untested. Failed block ranges are not
+exact bad-sector counts. The report lists coverage and error offsets.
+Stops after 8 read failures or 3 slow successful physical reads, or cancel.
+When using a complete Clone image, its gap map informs raw reads.
+
+Pulse checks supported logical file streams across all recognized
+partitions. Read OK = stream read, not necessarily intact content.
+Format warning = a limited structural check flagged a problem.
+Read/chain error = data could not be fully reconstructed.
+Metadata issue = unsupported/problematic metadata; not always corruption.
+Not checked = no audit completed. Audit stops on repeated failures or
+unreadable partition metadata. Use Explorer / Issues only to review flags.
+Available limited checks: PNG chunk CRCs, JPEG/GIF/PDF/ZIP-based container
+markers, RIFF WAV length, MP4/MOV/M4V first-box bounds. Does not fully
+decode files or compare original checksums. The app shows available NTFS,
+FAT16/32 and exFAT clean/dirty/error flags; those do not prove physical
+failure. Drive health requests Windows failure prediction on supported
+physical disks. No predicted failure does not guarantee health; many
+controllers or USB adapters don't expose this query. Save reports to a
+separate healthy destination.
+
+FIVE SUPPORTED FILESYSTEMS
+-------------------------
+NTFS, exFAT, FAT32, FAT16, FAT12 - readable even when Explorer refuses a
+mount, provided enough filesystem metadata survives. Supports internal
+and external HDDs, SATA/NVMe/M.2 SSDs, USB storage and memory cards exposed
+by Windows storage drivers. Native raw handles are opened read-only.
+Detects MBR, GPT, extended partitions, unpartitioned volumes, manual byte
+offsets and available FAT32/exFAT backup boot records.
+
+Ordinary active files only: NTFS resident/nonresident files, fragmented
+data runs, sparse/uninitialized regions; FAT chains and long filenames;
+exFAT checked directory sets, contiguous/fragmented files and valid
+data lengths. Unsupported: ext4, APFS, HFS+, ReFS and other filesystems,
+BitLocker/EFS encryption, NTFS compression, extension attribute lists,
+alternate data streams, deleted-file recovery, signature carving and RAID
+reconstruction. Timestamps, ACLs, empty folders and all hard-link names
+are not preserved. Severe metadata damage may prevent correct recovery.
+Large directories may hit bounded scan limits; tree branches initially
+show 5,000 indexed subfolders, other folders remain accessible in the
+right-hand file list. If Windows cannot detect the device, Lazarus cannot
+access its raw sectors. An unknown physical source identity also prevents
+destination writes when disk separation cannot be verified.
+
+TESTING
+-------
+128 synthetic engine tests plus 19 desktop UI smoke checks. Test coverage
+includes prior recovery behavior, directory browsing, all five filesystems,
+source read-only SHA-256 verification, diagnostic failures, correct clone
+bytes, pause/resume, wrong source and corrupted checkpoint rejection, map
+gap handling and 4096-byte sector geometry. Prior DiskRescue successfully
+recovered a video on the user's real hardware. Lazarus 0.5's physical
+source operations have NOT been tested against an actual failing device in
+the development sandbox. Direct cloning was tested against simulated destination memory, NOT actual physical writes or a real Windows boot. Use the included demo images or healthy test
+media first. The synthetic fixtures are not normal mountable volumes.
+
+Build.ps1 compiles with the installed 64-bit .NET Framework compiler, runs
+regressions and generates demos. The executable includes the Windows icon.
+Full C# source, icon files, synthetic images and test results are included.
+
+References:
+https://learn.microsoft.com/windows/win32/fileio/exfat-specification
+https://learn.microsoft.com/windows/win32/devnotes/master-file-table
+https://learn.microsoft.com/windows-hardware/drivers/ddi/ntddstor/ns-ntddstor-_storage_device_descriptor
+https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html
+https://learn.microsoft.com/windows/win32/api/fileapi/nf-fileapi-writefile
+https://learn.microsoft.com/windows-hardware/drivers/storage/msft-disk
+https://uefi.org/specs/UEFI/2.11/05_GUID_Partition_Table_Format.html
+https://learn.microsoft.com/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di

@@ -1,0 +1,45 @@
+Lazarus Data Recovery Personal Use License, version 1.0
+
+Copyright (c) 2026 Lazarus Data Recovery project authors.
+All rights reserved except as expressly granted below.
+
+1. Personal-use permission
+You may download, install, run, inspect, compile, and make private
+modifications to the software and its accompanying source code solely for
+your own personal, noncommercial purposes, without payment. You may make
+backup copies for those purposes. You may share unmodified copies free of
+charge with other personal users, provided the entire license, copyright
+notice, and accompanying safety notices are retained.
+
+2. Public source
+The software's source code is made available for inspection. Public
+repository viewing and forking through GitHub are permitted to the extent
+required by GitHub's applicable terms. Except for the permissions expressly
+granted in this license or required by applicable law or platform terms,
+no other copying, distribution, or modification rights are granted.
+
+3. Commercial restrictions
+You may not sell, rent, license for payment, charge for access to, bundle
+for sale, commercially redistribute, or use the software or any derivative
+work for a business, employment, paid data-recovery service, or other
+commercial purpose without the copyright holder's prior written permission.
+You may not remove or obscure license notices, authorship notices, or
+safety warnings. This license does not grant rights in project names,
+logos, or trademarks beyond identifying unmodified copies.
+
+4. Termination
+Permissions under this license end if you violate these conditions.
+Any rights that cannot lawfully be restricted are unaffected.
+
+5. Disclaimer and limitation of liability
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS
+PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT. YOU ASSUME ALL RISKS OF USE, INCLUDING DATA LOSS,
+CORRUPTION, OR DAMAGE TO STORAGE MEDIA. TO THE MAXIMUM EXTENT PERMITTED
+BY APPLICABLE LAW, THE COPYRIGHT HOLDERS AND CONTRIBUTORS SHALL NOT
+BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+This is a source-available personal-use license, not an OSI-approved
+open-source license.
